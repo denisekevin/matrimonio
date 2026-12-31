@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Denise e Kevin//Matrimonio//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:denise-kevin-matrimonio-20270507@wedding
+DTSTAMP:20261231T111521Z
+DTSTART:20270507T110000Z
+SUMMARY:Matrimonio Denise e Kevin
+LOCATION:Tenuta Galilei
+DESCRIPTION:Cerimonia alle 13:00. Si chiede di arrivare almeno 30 minuti pr
+ ima.
+END:VEVENT
+END:VCALENDAR
