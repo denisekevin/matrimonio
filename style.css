@@ -2877,7 +2877,7 @@ html.rsvp-dialog-open .reading-progress { opacity: 0; }
   object-fit: cover;
   opacity: 0;
   z-index: 0;
-  transition: opacity .9s var(--wedding-ease);
+  transition: opacity .35s ease-in-out;
 }
 .location-carousel .carousel-track img.is-active { z-index: 2; opacity: 1; }
 .location-carousel .carousel-track img.is-outgoing { z-index: 1; opacity: 1; transition: none; }
@@ -2886,6 +2886,11 @@ html.rsvp-dialog-open .reading-progress { opacity: 0; }
   z-index: 3;
   right: 12px;
   bottom: 12px;
+  left: auto;
+  width: auto;
+  min-width: 64px;
+  max-width: calc(100% - 24px);
+  margin: 0;
   padding: 6px 13px;
   min-height: 36px;
   border: 1px solid #ffffff60;
@@ -2902,15 +2907,22 @@ html.rsvp-dialog-open .reading-progress { opacity: 0; }
 }
 
 /* ===== TIMELINE: puntini interattivi e orari evidenziati ===== */
-.timeline-dots {
-  gap: 1px;
+#timeline .timeline-dots {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
   align-items: center;
-  margin-top: 0;
+  width: 100%;
+  gap: 1px;
+  margin: 5px auto 0;
 }
 .timeline-dots button.dot,
 .timeline-dots button.dot.active {
   width: 40px;
   height: 40px;
+  flex: 0 0 40px;
+  margin: 0;
   border: 0;
   border-radius: 20px;
   padding: 0;
@@ -2953,7 +2965,14 @@ html.rsvp-dialog-open .reading-progress { opacity: 0; }
   .timeline-dots button.dot::before, .timeline-scroll .card-content .time { transition: none; }
 }
 /* Mantieni l'intera scheda e i nuovi controlli accessibili anche su schermi bassi. */
-#timeline .timeline-scroll { width: 100%; min-width: 0; flex-shrink: 0; }
+#timeline { position: relative; padding-bottom: 60px; }
+#timeline .timeline-scroll {
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+#timeline .timeline-scroll::-webkit-scrollbar { display: none; }
 @media (max-width: 768px) {
   #timeline { height: auto; min-height: 100svh; max-height: none; padding-bottom: 60px; }
 }
